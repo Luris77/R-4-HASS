@@ -263,7 +263,7 @@ Four inspection functions you'll use constantly:
 str(speakers)
 dplyr::glimpse(speakers)
 summary(speakers)
-head(speakers, 3)
+head(speakers, 2)
 ```
 
 What happens if you type `speakers$register`? Try it. That's how you grab one column of a tibble.
@@ -378,18 +378,23 @@ Fill in the gaps to list and read every `.rda` file in your `data/` folder into 
 ```{r ex-3-2, eval=FALSE}
 # 1. List all .rda files in data/
 rda_files <- list.files(
-  here::here("___"),
-  pattern    = "\\.___$",
+  here::here("data"),
+  pattern    = "\\.rda$", # re: $ means end with rda, \\. means here is the real dot.
   full.names = TRUE
 )
 
 rda_files
 
 # 2. Read each file with readRDS and store in a list
-rda_contents <- purrr::map(rda_files, ___)
+# rda_contents <- rda_files |>
+#   purrr::map_chr(~ paste(readLines(.x), collapse = " "))
+# 
+# str(rda_contents)
+
+rda_contents <- purrr::map(rda_files, readRDS)
 
 # 3. Name each element after its source file (without the .rda extension)
-names(rda_contents) <- tools::file_path_sans_ext(basename(___))
+names(rda_contents) <- tools::file_path_sans_ext(basename(rda_files))
 
 # Preview: class of each loaded object
 purrr::map(rda_contents, class)
@@ -444,22 +449,23 @@ Fill in the gaps to answer five questions about `pdat`.
 
 ```{r ex-3-1, eval=FALSE}
 # 1. How many rows and columns?
-dim(___)
+dim(pdat)
 
 # 2. What is the range of years covered?
-range(pdat$___)
+range(pdat$Date)
 
 # 3. How many distinct values of GenreRedux are there, and what are they?
-levels(pdat$___)
+levels(pdat$GenreRedux)
 
 # 4. What is the mean preposition frequency across all texts?
-mean(pdat$___, na.rm = TRUE)
+mean(pdat$Prepositions, na.rm = TRUE)
 
 # 5. Save a subset of just the 19th-century texts to output/pdat_19c.csv
 dir.create(here::here("output"), showWarnings = FALSE)
 
 pdat |>
-  dplyr::filter(___ > 1800) |>
+  dplyr::filter(Date > 1800) |>
+  dplyr::filter(Date < 1900) |>
   readr::write_csv(here::here("output", "pdat_19c.csv"))
 ```
 
@@ -509,7 +515,7 @@ Both at once:
 pdat |>
   dplyr::filter(Date >= 1800) |>
   dplyr::select(Date, GenreRedux, Prepositions) |>
-  dplyr::arrange(dplyr::desc(Prepositions)) |>
+  dplyr::arrange(dplyr::desc(Prepositions)) |> # desc means descending降序
   head()
 ```
 
