@@ -620,7 +620,7 @@ Counts in each genre category:
 
 ```{r plot-bar}
 ggplot(data = pdat, aes(x = GenreRedux)) +
-  geom_bar() +
+  geom_bar(fill = "pink") +
   theme_bw()
 ```
 
@@ -628,7 +628,7 @@ Preposition frequency over time:
 
 ```{r plot-scatter-basic}
 ggplot(data = pdat, aes(x = Date, y = Prepositions)) +
-  geom_point() +
+  geom_point(colour = "salmon") +
   theme_bw()
 ```
 
@@ -642,7 +642,7 @@ p <- ggplot(data = pdat, aes(x = Date, y = Prepositions))
 # Points, coloured by period
 p +
   geom_point(aes(colour = DateRedux), alpha = 0.6) +
-  theme_bw()
+  theme_minimal()
 ```
 
 Add a linear smoother showing the historical trend:
@@ -658,7 +658,7 @@ Full publication-ready version with labels:
 
 ```{r plot-full}
 publication_plot <- p +
-  geom_point(aes(colour = DateRedux), size = 2, alpha = 0.6) +
+  geom_point(aes(colour = DateRedux), size = 1, alpha = 0.6) +
   geom_smooth(method = "lm", se = TRUE, colour = "black") +
   labs(
     title    = "Preposition frequency in English texts, 1500–1913",
@@ -695,12 +695,12 @@ Now commit and push the figure to GitHub (Git tab → stage `figures/preposition
 Fill in the gaps to make a boxplot of preposition frequency by genre, with a custom theme and a saved output.
 
 ```{r ex-5-1, eval=FALSE}
-boxplot <- ggplot(pdat, aes(x = ___, y = ___)) +
+boxplot <- ggplot(pdat, aes(x = GenreRedux, y = Prepositions)) +
   geom_boxplot() +
   labs(
-    title   = "___",
-    x       = "___",
-    y       = "___",
+    title   = "a boxplot of preposition frequency by genre",
+    x       = "GenreRedux",
+    y       = "Preposition",
     caption = "Data: Penn Parsed Corpora of Historical English"
   ) +
   theme_minimal() +
@@ -710,7 +710,7 @@ boxplot
 
 ggsave(
   plot     = boxplot,
-  filename = here::here("figures", "___.png"),
+  filename = here::here("figures", "prepositions-by.genreredux.png"),
   width    = 7,
   height   = 5,
   dpi      = 300
